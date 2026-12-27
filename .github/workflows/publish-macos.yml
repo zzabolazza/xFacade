@@ -25,8 +25,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # macos-15-intel is not available on this account (jobs cancel before start).
+          # macos-13 remains the broadly available Intel runner for amd64 packages.
           - arch: amd64
-            runner: macos-15-intel
+            runner: macos-13
           - arch: arm64
             runner: macos-15
 
